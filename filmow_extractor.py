@@ -10,8 +10,8 @@ import imdb
 USER_URL = f"https://filmow.com/usuario/{utils.USERNAME}/filmes/ja-vi/"
 
 def filmow_extractor():
-    movie_json     = open(f'{utils.USERNAME}-movies.json', 'w', encoding='utf-8')
-    movie_csv_full = open(f'{utils.USERNAME}-movies.csv',  'w', encoding='utf-8')
+    movie_json     = open(f'output/{utils.USERNAME}-movies.json', 'w', encoding='utf-8')
+    movie_csv_full = open(f'output/{utils.USERNAME}-movies.csv',  'w', encoding='utf-8')
     movie_csv_full.write('title_pt,title_en,year,alt_titles,user_rating,filmow_url,imdb_id\n')
     
     complete_movie_list = []

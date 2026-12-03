@@ -9,9 +9,9 @@ import time
 TVDB_URL = "https://www.thetvdb.com/movies/"
 
 def find_imdbids():
-    movies_json      = open(f'{utils.USERNAME}-movies.json',      'r', encoding='utf-8')
-    log_not_found    = open(f'{utils.USERNAME}-not-found.txt',    'w', encoding='utf-8')
-    movies_imdb_json = open(f'{utils.USERNAME}-movies-imdb.json', 'w', encoding='utf-8')
+    movies_json      = open(f'output/{utils.USERNAME}-movies.json',      'r', encoding='utf-8')
+    log_not_found    = open(f'output/{utils.USERNAME}-not-found.txt',    'w', encoding='utf-8')
+    movies_imdb_json = open(f'output/{utils.USERNAME}-movies-imdb.json', 'w', encoding='utf-8')
 
     movies = json.load(movies_json)
     

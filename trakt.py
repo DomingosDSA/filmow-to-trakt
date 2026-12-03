@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 import utils
 
 def trakt_csv():
-    movies_imdb_json = open(f'{utils.USERNAME}-movies-imdb.json', 'r', encoding='utf-8')
-    trakt_csv        = open(f'{utils.USERNAME}-trakt.csv'       , 'w', encoding='utf-8')
+    movies_imdb_json = open(f'output/{utils.USERNAME}-movies-imdb.json', 'r', encoding='utf-8')
+    trakt_csv        = open(f'output/{utils.USERNAME}-trakt.csv'       , 'w', encoding='utf-8')
     trakt_csv.write('imdb_id,type,watched_at,watchlisted_at,rating,rated_at\n')
 
     movies = json.load(movies_imdb_json)
