@@ -1,55 +1,62 @@
 # Filmow to Trakt
 
+**Português** | [English](README.en.md)
+
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 
-A simple web scraper that extracts the watched movies from a public Filmow profile and turns them into a CSV file ready to be imported into Trakt.
+Um web scraper simples que extrai os filmes assistidos de um perfil público do Filmow e gera um arquivo CSV pronto para ser importado no Trakt.
 
-Filmow does not provide a public API, so scraping the watched pages is an alternative way to retrieve your movie history and move it to another service.
+O Filmow não oferece uma API pública, então a raspagem das páginas de filmes assistidos é uma alternativa para recuperar seu histórico e migrá-lo para outro serviço.
 
-> **Heads-up:** The Trakt import format used by this project requires an IMDb ID, but most free IMDb APIs are either outdated or paid. This project resolves IMDb IDs by scraping the corresponding movie page on [TheTVDB](https://www.thetvdb.com/). It is not perfect, but it works for the vast majority of titles. In a test with a 600-movie library, around **5%** of the movies could not be matched this way.
+> **Datas em que os filmes foram assistidos e avaliados:** O Filmow não informa quando cada filme foi assistido. O script usa a data e a hora atuais no momento em que gera os arquivos, então todos os filmes serão importados no Trakt como assistidos e avaliados nessa mesma data e hora. Isso é feito automaticamente e o CSV não precisa ser editado.
+
+> **Atenção:** O formato de importação do Trakt usado neste projeto exige um IMDb ID, mas a maioria das APIs gratuitas de IMDb está desatualizada ou é paga. Este projeto descobre os IMDb IDs raspando a página correspondente do filme no [TheTVDB](https://www.thetvdb.com/). Não é perfeito, mas funciona para a grande maioria dos títulos. Em um teste com uma biblioteca de 600 filmes, cerca de **5%** não pôde ser encontrado dessa forma.
 
 ---
 
-## What it does
+## O que ele faz
 
-- Iterates through every page of your Filmow **watched movies** list.
-- Visits each movie page and extracts its Portuguese and English titles, release year, alternative titles, Filmow URL and your personal rating (when available).
-- Searches for each movie's IMDb ID using TheTVDB, trying the English title first and then alternative titles and the Portuguese title.
-- Generates JSON and CSV files with the extracted data.
-- Generates a ready-to-import `trakt.csv` file containing only the movies for which an IMDb ID was found.
-- Writes a log with the movies that could not be matched.
+- Percorre todas as páginas da sua lista de filmes **assistidos** no Filmow.
+- Visita cada página de filme e extrai os títulos em português e inglês, o ano de lançamento, os títulos alternativos, a URL do Filmow e a sua avaliação pessoal (quando disponível).
+- Busca o IMDb ID de cada filme no TheTVDB, tentando primeiro o título em inglês e depois os títulos alternativos e o título em português.
+- Gera arquivos JSON e CSV com os dados extraídos.
+- Gera um arquivo `trakt.csv` pronto para importação, contendo apenas os filmes cujo IMDb ID foi encontrado. Os valores de `watched_at` e `rated_at` são definidos com a data e a hora em que o script é executado.
+- Grava um log com os filmes que não puderam ser encontrados.
 
-## How it works
+## Como funciona
 
-1. Opens `https://filmow.com/usuario/<username>/filmes/ja-vi/` and walks through its pages.
-2. Extracts the movie data and your rating from each movie page.
-3. Converts the Filmow rating from a 1–5 star scale into Trakt's 1–10 scale (`stars × 2`).
-4. Looks up each movie on TheTVDB to find its IMDb ID.
-5. Writes the intermediate JSON/CSV files and the final `trakt.csv`.
+1. Abre `https://filmow.com/usuario/<username>/filmes/ja-vi/` e percorre todas as suas páginas.
+2. Extrai os dados do filme e a sua avaliação em cada página.
+3. Converte a avaliação do Filmow da escala de 1 a 5 estrelas para a escala de 1 a 10 do Trakt (`estrelas × 2`).
+4. Busca cada filme no TheTVDB para encontrar o seu IMDb ID.
+5. Grava os arquivos JSON/CSV intermediários e o `trakt.csv` final.
 
-## Requirements
+## Requisitos
 
-- **Python 3.12 or newer**
-- An internet connection
-- A **public** Filmow profile (the scraper does not log in, so the watched list must be accessible without authentication)
-- A Trakt account, if you want to import the result
+- **Python 3.12 ou superior**
+- `beautifulsoup4` (>= 4.12.0)
+- `httpx` (>= 0.27.0)
+- `lxml` (>= 5.0.0)
+- `python-dotenv` (>= 1.0.0)
 
-The IMDb lookup pauses for 2 seconds between movies, so a large library takes a while. As a reference, 600 movies take at least around 20 minutes.
+Todas as dependências estão listadas em `requirements.txt` e são instaladas na próxima etapa.
 
-## Installation
+A busca de IMDb pausa 2 segundos entre os filmes, então uma biblioteca grande leva um tempo. Como referência, 600 filmes levam pelo menos cerca de 20 minutos.
 
-### 1. Download the repository
+## Instalação
 
-Using Git:
+### 1. Baixe o repositório
+
+Usando Git:
 
 ```bash
 git clone https://github.com/DomingosDSA/filmow-to-trakt.git
 cd filmow-to-trakt
 ```
 
-Or, from the GitHub page, click **Code → Download ZIP**, extract the archive and open a terminal inside the extracted folder.
+Ou, na página do GitHub, clique em **Code → Download ZIP**, extraia o arquivo e abra um terminal dentro da pasta extraída.
 
-### 2. Create and activate a virtual environment
+### 2. Crie e ative um ambiente virtual
 
 **Linux / macOS**
 
@@ -65,40 +72,40 @@ python -m venv venv
 venv\Scripts\Activate.ps1
 ```
 
-> If PowerShell blocks the activation script, allow it for the current session with `Set-ExecutionPolicy -Scope Process Bypass` and run the activation command again.
+> Se o PowerShell bloquear o script de ativação, permita a execução apenas para a sessão atual com `Set-ExecutionPolicy -Scope Process Bypass` e execute o comando de ativação novamente.
 
-**Windows (Command Prompt)**
+**Windows (Prompt de Comando)**
 
 ```bat
 python -m venv venv
 venv\Scripts\activate.bat
 ```
 
-### 3. Install the dependencies
+### 3. Instale as dependências
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure your Filmow username
+### 4. Configure seu usuário do Filmow
 
-Open the `.env` file and replace the placeholder with your Filmow username:
+Abra o arquivo `.env` e substitua o valor de exemplo pelo seu usuário do Filmow:
 
 ```env
-USERNAME="your-filmow-username"
+USERNAME="seu-usuario-do-filmow"
 ```
 
-Use the username that appears in your profile URL, for example `https://filmow.com/usuario/<username>/`.
+Use o nome de usuário que aparece na URL do seu perfil, por exemplo `https://filmow.com/usuario/<username>/`.
 
-> **The `.env` file may be hidden.** Files starting with a dot are hidden by default in most file managers:
+> **O arquivo `.env` pode estar oculto.** Arquivos que começam com ponto ficam ocultos por padrão na maioria dos gerenciadores de arquivos:
 >
-> - **Windows:** File Explorer → **View** → **Show** → **Hidden items**
-> - **macOS:** press <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd>
-> - **Linux (GNOME Files):** press <kbd>Ctrl</kbd> + <kbd>H</kbd>
+> - **Windows:** Explorador de Arquivos → **Exibir** → **Mostrar** → **Itens ocultos**
+> - **macOS:** pressione <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd>
+> - **Linux (GNOME Files):** pressione <kbd>Ctrl</kbd> + <kbd>H</kbd>
 >
-> If the file is not there, create a file named `.env` next to `main.py` with the line shown above.
+> Se o arquivo não estiver lá, crie um arquivo chamado `.env` ao lado de `main.py` com a linha mostrada acima.
 
-### 5. Run the script
+### 5. Execute o script
 
 **Linux / macOS**
 
@@ -112,21 +119,21 @@ python3 main.py
 python main.py
 ```
 
-Wait until the script prints the final **Job Done!** message. The generated files will be inside the `output/` folder.
+Aguarde até que o script imprima a mensagem final **Job Done!**. Os arquivos gerados ficarão dentro da pasta `output/`.
 
-## Output files
+## Arquivos de saída
 
-All files are written to the `output/` folder, prefixed with your Filmow username:
+Todos os arquivos são gravados na pasta `output/`, com o prefixo do seu usuário do Filmow:
 
-| File | Contents |
+| Arquivo | Conteúdo |
 | --- | --- |
-| `output/<username>-movies.json` | Every scraped movie, before the IMDb lookup (the `imdb_id` field is `null`). |
-| `output/<username>-movies.csv` | The same data in CSV format. |
-| `output/<username>-movies-imdb.json` | The same movies after the IMDb lookup, including the resolved `imdb_id` (`null` when not found). |
-| `output/<username>-not-found.txt` | The movies that could not be matched to an IMDb ID. |
-| `output/<username>-trakt.csv` | The final file to import into Trakt. It contains only movies with an IMDb ID and is ready to upload — no editing required. |
+| `output/<username>-movies.json` | Todos os filmes raspados, antes da busca de IMDb (o campo `imdb_id` é `null`). |
+| `output/<username>-movies.csv` | Os mesmos dados em formato CSV. |
+| `output/<username>-movies-imdb.json` | Os mesmos filmes após a busca de IMDb, incluindo o `imdb_id` encontrado (`null` quando não encontrado). |
+| `output/<username>-not-found.txt` | Os filmes que não puderam ser associados a um IMDb ID. |
+| `output/<username>-trakt.csv` | O arquivo final para importar no Trakt. Contém apenas os filmes com IMDb ID e está pronto para envio — não precisa ser editado. |
 
-### Sample `movies-imdb.json`
+### Exemplo de `movies-imdb.json`
 
 ```json
 [
@@ -142,7 +149,7 @@ All files are written to the `output/` folder, prefixed with your Filmow usernam
 ]
 ```
 
-### Sample `trakt.csv`
+### Exemplo de `trakt.csv`
 
 ```csv
 imdb_id,type,watched_at,watchlisted_at,rating,rated_at
@@ -150,88 +157,91 @@ tt0133093,movie,2026-12-03T14:30:00Z,,10,2026-12-03T14:30:00Z
 tt0109830,movie,2026-12-03T14:30:00Z,,,2026-12-03T14:30:00Z
 ```
 
-## Importing into Trakt
+## Importando no Trakt
 
-1. Sign in to [Trakt](https://trakt.tv/) in a browser.
-2. Go to [Settings → Data](https://trakt.tv/settings/data).
-3. Open the **Import** section and choose the **CSV** option.
-4. Upload `output/<username>-trakt.csv`.
-5. Review the import summary. Trakt skips movies you have already watched or rated, so running the import again does not duplicate your history.
+1. Entre no [Trakt](https://trakt.tv/) pelo navegador.
+2. Acesse [Configurações → Dados](https://trakt.tv/settings/data).
+3. Abra a seção **Import** e escolha a opção **CSV**.
+4. Envie o arquivo `output/<username>-trakt.csv`.
+5. Revise o resumo da importação. O Trakt ignora filmes que você já assistiu ou avaliou, então importar novamente não duplica o seu histórico.
 
-## Notes and limitations
+## Observações e limitações
 
-- **Watch dates are not preserved.** The scraper does not extract per-movie watch dates, so `watched_at` and `rated_at` are set to the moment the CSV is generated.
-- **Only matched movies are imported.** Movies without an IMDb ID are listed in `<username>-not-found.txt` and skipped in `trakt.csv`. You can add those manually on Trakt if you want.
-- **Ratings are converted automatically.** A 5-star Filmow rating becomes 10 on Trakt, a 4-star rating becomes 8, and so on.
-- **Only movies are exported.** TV shows and episodes are not supported.
-- **There is no resume support.** If the script is interrupted, run it again from the beginning.
-- **IMDb matching can fail** for ambiguous titles, localized releases, or pages that changed on TheTVDB. The not-found log is the place to check.
-- **The scraper depends on Filmow's HTML.** If Filmow changes its page structure, extraction may stop working.
+- **As datas usam a data e a hora atuais.** O Filmow não informa quando cada filme foi assistido, então `watched_at` e `rated_at` recebem a data e a hora em que o CSV foi gerado. Ao importar, todos os filmes aparecerão no Trakt como assistidos e avaliados nesse mesmo momento.
+- **Apenas filmes encontrados são importados.** Filmes sem IMDb ID ficam listados em `<username>-not-found.txt` e são ignorados no `trakt.csv`. Você pode adicioná-los manualmente no Trakt, se quiser.
+- **As avaliações são convertidas automaticamente.** Uma avaliação de 5 estrelas no Filmow vira 10 no Trakt, 4 estrelas viram 8, e assim por diante.
+- **Apenas filmes são exportados.** Séries e episódios não são suportados.
+- **Não há suporte a retomada.** Se o script for interrompido, execute-o novamente desde o início.
+- **A busca de IMDb pode falhar** para títulos ambíguos, lançamentos localizados ou páginas que mudaram no TheTVDB. O log de não encontrados é o lugar para verificar.
+- **O scraper depende do HTML do Filmow.** Se o Filmow mudar a estrutura das páginas, a extração pode parar de funcionar.
 
-## Troubleshooting
+## Solução de problemas
 
-**`ModuleNotFoundError: No module named 'bs4'` (or similar)**
+**`ModuleNotFoundError: No module named 'bs4'` (ou similar)**
 
-The virtual environment is not active or the dependencies were not installed. Activate it and run:
+O ambiente virtual não está ativo ou as dependências não foram instaladas. Ative-o e execute:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**Timeouts or HTTP 403 errors**
+**Timeouts ou erros HTTP 403**
 
-Filmow may be rate-limiting your requests. Open `filmow_extractor.py` and uncomment the delay on this line:
+O Filmow pode estar limitando a taxa de requisições. Abra `filmow_extractor.py` e descomente o atraso nesta linha:
 
 ```python
 # time.sleep(3) # Uncomment this if you are facing timeouts.
 ```
 
-Then run the script again.
+Depois, execute o script novamente.
 
-**No movies found**
+**Nenhum filme encontrado**
 
-- Double-check the username in `.env`.
-- Make sure your Filmow watched list is public.
-- Confirm that your profile URL matches `https://filmow.com/usuario/<username>/filmes/ja-vi/`.
+- Confira o nome de usuário no `.env`.
+- Certifique-se de que sua lista de filmes assistidos no Filmow está pública.
+- Confirme se a URL do seu perfil corresponde a `https://filmow.com/usuario/<username>/filmes/ja-vi/`.
 
-**The wrong username is used on Windows**
+**O nome de usuário errado é usado no Windows**
 
-Windows already defines a system environment variable named `USERNAME`, and `python-dotenv` does not overwrite variables that already exist. If the script ignores the value in `.env`, clear that variable for the current terminal session before running the script:
+O Windows já define uma variável de ambiente de sistema chamada `USERNAME`, e o `python-dotenv` não sobrescreve variáveis que já existem. Se o script ignorar o valor do `.env`, limpe essa variável apenas para a sessão atual do terminal antes de executar:
 
 ```powershell
 Remove-Item Env:USERNAME
 python main.py
 ```
 
-Or, in Command Prompt:
+Ou, no Prompt de Comando:
 
 ```bat
 set USERNAME=
 python main.py
 ```
 
-**Some movies are missing from `trakt.csv`**
+**Alguns filmes estão faltando no `trakt.csv`**
 
-Check `<username>-not-found.txt`. Those titles could not be matched to an IMDb ID through TheTVDB and need to be added to Trakt manually.
+Verifique `<username>-not-found.txt`. Esses títulos não puderam ser associados a um IMDb ID pelo TheTVDB e precisam ser adicionados manualmente no Trakt.
 
-## Project structure
+## Estrutura do projeto
 
 ```text
 filmow-to-trakt/
-├── .env                  # Your Filmow username
+├── .env                  # Seu usuário do Filmow
 ├── .gitignore
-├── README.md
-├── filmow_extractor.py   # Scrapes the Filmow watched pages
-├── imdb.py               # Resolves IMDb IDs through TheTVDB
-├── main.py               # Entry point
-├── movie.py              # Movie data model
+├── README.md             # Versão em português (padrão)
+├── README.en.md          # Versão em inglês
+├── filmow_extractor.py   # Raspa as páginas de filmes assistidos do Filmow
+├── imdb.py               # Descobre os IMDb IDs pelo TheTVDB
+├── main.py               # Ponto de entrada
+├── movie.py              # Modelo de dados do filme
 ├── requirements.txt
-├── trakt.py              # Builds the Trakt CSV
-├── utils.py              # Shared scraping and formatting helpers
-└── output/               # Generated files
+├── trakt.py              # Monta o CSV do Trakt
+├── utils.py              # Funções auxiliares de raspagem e formatação
+└── output/               # Arquivos gerados
     └── ignore.txt
 ```
 
-## Disclaimer
+## Aviso legal
 
-This project is intended for personal use, to export your own watched movie history. It is not affiliated with Filmow, TheTVDB or Trakt. Use it responsibly and in accordance with the terms of service of the sites involved. Web scraping depends on page structure, so the script may break if those sites change.
+Este projeto é destinado ao uso pessoal, para exportar o seu próprio histórico de filmes assistidos. Ele não é afiliado ao Filmow, ao TheTVDB ou ao Trakt. Use com responsabilidade e de acordo com os termos de serviço dos sites envolvidos. A raspagem depende da estrutura das páginas, então o script pode parar de funcionar se esses sites mudarem.
+
+O Filmow não fornece a data em que cada filme foi assistido, então o arquivo gerado usa a data e a hora em que o script é executado. Como resultado, todos os filmes importados no Trakt terão a mesma data e hora de assistido e avaliação — a data e a hora em que o script foi executado.
