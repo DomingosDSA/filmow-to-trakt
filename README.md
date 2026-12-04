@@ -127,7 +127,7 @@ Todos os arquivos são gravados na pasta `output/`, com o prefixo do seu usuári
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `output/<username>-movies.json` | Todos os filmes raspados, antes da busca de IMDb (o campo `imdb_id` é `null`). |
+| `output/<username>-movies.json` | Todos os filmes encontrados antes da busca de IMDb (o campo `imdb_id` é `null`). |
 | `output/<username>-movies.csv` | Os mesmos dados em formato CSV. |
 | `output/<username>-movies-imdb.json` | Os mesmos filmes após a busca de IMDb, incluindo o `imdb_id` encontrado (`null` quando não encontrado). |
 | `output/<username>-not-found.txt` | Os filmes que não puderam ser associados a um IMDb ID. |
@@ -229,17 +229,17 @@ filmow-to-trakt/
 ├── .gitignore
 ├── README.md             # Versão em português (padrão)
 ├── README.en.md          # Versão em inglês
-├── filmow_extractor.py   # Raspa as páginas de filmes assistidos do Filmow
+├── filmow_extractor.py   # Faz scraping das páginas de filmes assistidos do Filmow
 ├── imdb.py               # Descobre os IMDb IDs pelo TheTVDB
 ├── main.py               # Ponto de entrada
 ├── movie.py              # Modelo de dados do filme
 ├── requirements.txt
 ├── trakt.py              # Monta o CSV do Trakt
-├── utils.py              # Funções auxiliares de raspagem e formatação
+├── utils.py              # Funções auxiliares de scraping e formatação
 └── output/               # Arquivos gerados
     └── ignore.txt
 ```
 
 ## Aviso legal
 
-Este projeto é destinado ao uso pessoal, para exportar o seu próprio histórico de filmes assistidos. Ele não é afiliado ao Filmow, ao TheTVDB ou ao Trakt. Use com responsabilidade e de acordo com os termos de serviço dos sites envolvidos. A raspagem depende da estrutura das páginas, então o script pode parar de funcionar se esses sites mudarem.
+Este projeto é destinado ao uso pessoal, para exportar o seu próprio histórico de filmes assistidos. Ele não é afiliado ao Filmow, ao TheTVDB ou ao Trakt. Use com responsabilidade e de acordo com os termos de serviço dos sites envolvidos. O scraping depende da estrutura das páginas, então o script pode parar de funcionar se esses sites mudarem.
