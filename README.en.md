@@ -41,8 +41,6 @@ Filmow does not provide a public API, so scraping the watched pages is an altern
 
 All dependencies are listed in `requirements.txt` and installed in the next step.
 
-The IMDb lookup pauses for 2 seconds between movies, so a large library takes a while. As a reference, 600 movies take at least around 20 minutes.
-
 ## Installation
 
 ### 1. Download the repository
@@ -80,22 +78,6 @@ venv\Scripts\Activate.ps1
 python -m venv venv
 venv\Scripts\activate.bat
 ```
-
-**If `pip` is not available after activating the virtual environment**
-
-Bootstrap it with:
-
-```bash
-python3 -m ensurepip --upgrade
-```
-
-On Windows, use:
-
-```powershell
-python -m ensurepip --upgrade
-```
-
-Then verify the installation with `python -m pip --version` (or `python3 -m pip --version`). If `ensurepip` is also missing on Linux, install the virtual environment package for your distribution — for example, `sudo apt install python3-venv` on Debian/Ubuntu — and recreate the virtual environment.
 
 ### 3. Install the dependencies
 
@@ -136,6 +118,8 @@ python main.py
 ```
 
 Wait until the script prints the final **Job Done!** message. The generated files will be inside the `output/` folder.
+
+Depending on the size of your library, this can take a while: the IMDb lookup pauses for 2 seconds between movies. As a reference, a profile with 600 movies took around 15 minutes to finish the whole process.
 
 ## Output files
 

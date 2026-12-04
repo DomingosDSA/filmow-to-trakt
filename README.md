@@ -41,8 +41,6 @@ O Filmow não oferece uma API pública, então a raspagem das páginas de filmes
 
 Todas as dependências estão listadas em `requirements.txt` e são instaladas na próxima etapa.
 
-A busca de IMDb pausa 2 segundos entre os filmes, então uma biblioteca grande leva um tempo. Como referência, um perfil com 600 filmes levou em torno de 15 minutos para finalizar todo o processo.
-
 ## Instalação
 
 ### 1. Baixe o repositório
@@ -80,22 +78,6 @@ venv\Scripts\Activate.ps1
 python -m venv venv
 venv\Scripts\activate.bat
 ```
-
-**Se o `pip` não estiver disponível após ativar o ambiente virtual**
-
-Inicialize-o com:
-
-```bash
-python3 -m ensurepip --upgrade
-```
-
-No Windows, use:
-
-```powershell
-python -m ensurepip --upgrade
-```
-
-Depois, verifique a instalação com `python -m pip --version` (ou `python3 -m pip --version`). Se o `ensurepip` também estiver ausente no Linux, instale o pacote de ambiente virtual da sua distribuição — por exemplo, `sudo apt install python3-venv` no Debian/Ubuntu — e recrie o ambiente virtual.
 
 ### 3. Instale as dependências
 
@@ -136,6 +118,8 @@ python main.py
 ```
 
 Aguarde até que o script imprima a mensagem final **Job Done!**. Os arquivos gerados ficarão dentro da pasta `output/`.
+
+Dependendo do tamanho da sua biblioteca, isso pode levar um tempo: a busca de IMDb pausa 2 segundos entre os filmes. Como referência, um perfil com 600 filmes levou em torno de 15 minutos para finalizar todo o processo.
 
 ## Arquivos de saída
 
