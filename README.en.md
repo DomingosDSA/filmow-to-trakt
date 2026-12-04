@@ -8,7 +8,7 @@ A simple web scraper that extracts the watched movies from a public Filmow profi
 
 Filmow does not provide a public API, so scraping the watched pages is an alternative way to retrieve your movie history and move it to another service.
 
-> **Watch and rating dates:** Filmow does not expose when each movie was watched. The script uses the current date and time when it generates the files, so every movie will be imported into Trakt as watched and rated on that same date and time. This is done automatically and the CSV does not need to be edited.
+> **Watch and rating dates:** Filmow does not expose when each movie was watched. The script uses the current date and time when it generates the files, so every movie will be imported into Trakt as watched and rated on that same date and time. Not found movies will be added to the not-found file. Check it if you want to add them manually to trakt.
 
 > **Heads-up:** The Trakt import format used by this project requires an IMDb ID, but most free IMDb APIs are either outdated or paid. This project resolves IMDb IDs by scraping the corresponding movie page on [TheTVDB](https://www.thetvdb.com/). It is not perfect, but it works for the vast majority of titles. In a test with a 600-movie library, around **5%** of the movies could not be matched this way.
 
@@ -80,6 +80,22 @@ venv\Scripts\Activate.ps1
 python -m venv venv
 venv\Scripts\activate.bat
 ```
+
+**If `pip` is not available after activating the virtual environment**
+
+Bootstrap it with:
+
+```bash
+python3 -m ensurepip --upgrade
+```
+
+On Windows, use:
+
+```powershell
+python -m ensurepip --upgrade
+```
+
+Then verify the installation with `python -m pip --version` (or `python3 -m pip --version`). If `ensurepip` is also missing on Linux, install the virtual environment package for your distribution — for example, `sudo apt install python3-venv` on Debian/Ubuntu — and recreate the virtual environment.
 
 ### 3. Install the dependencies
 
@@ -244,4 +260,4 @@ filmow-to-trakt/
 
 This project is intended for personal use, to export your own watched movie history. It is not affiliated with Filmow, TheTVDB or Trakt. Use it responsibly and in accordance with the terms of service of the sites involved. Web scraping depends on page structure, so the script may break if those sites change.
 
-Filmow does not provide per-movie watch dates, so the generated file uses the date and time when the script runs. As a result, Trakt will receive all imported movies with that same watched and rated date.
+

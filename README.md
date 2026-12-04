@@ -8,13 +8,13 @@ Um web scraper simples que extrai os filmes assistidos de um perfil público do 
 
 O Filmow não oferece uma API pública, então a raspagem das páginas de filmes assistidos é uma alternativa para recuperar seu histórico e migrá-lo para outro serviço.
 
-> **Datas em que os filmes foram assistidos e avaliados:** O Filmow não informa quando cada filme foi assistido. O script usa a data e a hora atuais no momento em que gera os arquivos, então todos os filmes serão importados no Trakt como assistidos e avaliados nessa mesma data e hora. Isso é feito automaticamente e o CSV não precisa ser editado.
+> **Datas em que os filmes foram assistidos e avaliados:** O Filmow não informa quando cada filme foi assistido. O script usa a data e a hora atuais no momento em que gera os arquivos, então todos os filmes serão importados no Trakt como assistidos e avaliados nessa mesma data e hora.
 
-> **Atenção:** O formato de importação do Trakt usado neste projeto exige um IMDb ID, mas a maioria das APIs gratuitas de IMDb está desatualizada ou é paga. Este projeto descobre os IMDb IDs raspando a página correspondente do filme no [TheTVDB](https://www.thetvdb.com/). Não é perfeito, mas funciona para a grande maioria dos títulos. Em um teste com uma biblioteca de 600 filmes, cerca de **5%** não pôde ser encontrado dessa forma.
+> **Atenção:** O formato de importação do Trakt usado neste projeto exige um IMDb ID, mas a maioria das APIs gratuitas de IMDb está desatualizada ou é paga. Este projeto descobre os IMDb IDs raspando a página correspondente do filme no [TheTVDB](https://www.thetvdb.com/). Não é perfeito, mas funciona para a grande maioria dos títulos. Em um teste com uma biblioteca de 600 filmes, cerca de **5%** não pôde ser encontrado dessa forma. Os que não forem encontrados são incluidos em um log no fim da execução do script para serem adicionados manualmente caso necessário.
 
 ---
 
-## O que ele faz
+## Visão geral
 
 - Percorre todas as páginas da sua lista de filmes **assistidos** no Filmow.
 - Visita cada página de filme e extrai os títulos em português e inglês, o ano de lançamento, os títulos alternativos, a URL do Filmow e a sua avaliação pessoal (quando disponível).
@@ -23,9 +23,9 @@ O Filmow não oferece uma API pública, então a raspagem das páginas de filmes
 - Gera um arquivo `trakt.csv` pronto para importação, contendo apenas os filmes cujo IMDb ID foi encontrado. Os valores de `watched_at` e `rated_at` são definidos com a data e a hora em que o script é executado.
 - Grava um log com os filmes que não puderam ser encontrados.
 
-## Como funciona
+## Funcionamento
 
-1. Abre `https://filmow.com/usuario/<username>/filmes/ja-vi/` e percorre todas as suas páginas.
+1. Acessa `https://filmow.com/usuario/<username>/filmes/ja-vi/` e percorre todas as suas páginas.
 2. Extrai os dados do filme e a sua avaliação em cada página.
 3. Converte a avaliação do Filmow da escala de 1 a 5 estrelas para a escala de 1 a 10 do Trakt (`estrelas × 2`).
 4. Busca cada filme no TheTVDB para encontrar o seu IMDb ID.
@@ -41,7 +41,7 @@ O Filmow não oferece uma API pública, então a raspagem das páginas de filmes
 
 Todas as dependências estão listadas em `requirements.txt` e são instaladas na próxima etapa.
 
-A busca de IMDb pausa 2 segundos entre os filmes, então uma biblioteca grande leva um tempo. Como referência, 600 filmes levam pelo menos cerca de 20 minutos.
+A busca de IMDb pausa 2 segundos entre os filmes, então uma biblioteca grande leva um tempo. Como referência, um perfil com 600 filmes levou em torno de 15 minutos para finalizar todo o processo.
 
 ## Instalação
 
@@ -80,6 +80,22 @@ venv\Scripts\Activate.ps1
 python -m venv venv
 venv\Scripts\activate.bat
 ```
+
+**Se o `pip` não estiver disponível após ativar o ambiente virtual**
+
+Inicialize-o com:
+
+```bash
+python3 -m ensurepip --upgrade
+```
+
+No Windows, use:
+
+```powershell
+python -m ensurepip --upgrade
+```
+
+Depois, verifique a instalação com `python -m pip --version` (ou `python3 -m pip --version`). Se o `ensurepip` também estiver ausente no Linux, instale o pacote de ambiente virtual da sua distribuição — por exemplo, `sudo apt install python3-venv` no Debian/Ubuntu — e recrie o ambiente virtual.
 
 ### 3. Instale as dependências
 
@@ -243,5 +259,3 @@ filmow-to-trakt/
 ## Aviso legal
 
 Este projeto é destinado ao uso pessoal, para exportar o seu próprio histórico de filmes assistidos. Ele não é afiliado ao Filmow, ao TheTVDB ou ao Trakt. Use com responsabilidade e de acordo com os termos de serviço dos sites envolvidos. A raspagem depende da estrutura das páginas, então o script pode parar de funcionar se esses sites mudarem.
-
-O Filmow não fornece a data em que cada filme foi assistido, então o arquivo gerado usa a data e a hora em que o script é executado. Como resultado, todos os filmes importados no Trakt terão a mesma data e hora de assistido e avaliação — a data e a hora em que o script foi executado.
