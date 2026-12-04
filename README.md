@@ -119,7 +119,7 @@ python main.py
 
 Aguarde até que o script imprima a mensagem final **Job Done!**. Os arquivos gerados ficarão dentro da pasta `output/`.
 
-Dependendo do tamanho da sua biblioteca, isso pode levar um tempo: a busca de IMDb pausa 2 segundos entre os filmes. Como referência, um perfil com 600 filmes levou em torno de 15 minutos para finalizar todo o processo.
+Dependendo do tamanho da sua biblioteca, isso pode levar um tempo. Existe um delay de 2 segundos entre as requisições para evitar time out. Como referência, um perfil com 600 filmes levou em torno de 15 minutos para finalizar todo o processo.
 
 ## Arquivos de saída
 
