@@ -10,11 +10,19 @@ O Filmow não oferece uma API pública, então a raspagem das páginas de filmes
 
 > **Datas em que os filmes foram assistidos e avaliados:** O Filmow não informa quando cada filme foi assistido. O script usa a data e a hora atuais no momento em que gera os arquivos, então todos os filmes serão importados no Trakt como assistidos e avaliados nessa mesma data e hora.
 
-> **Atenção:** O formato de importação do Trakt usado neste projeto exige um IMDb ID, mas a maioria das APIs gratuitas de IMDb está desatualizada ou é paga. Este projeto descobre os IMDb IDs raspando a página correspondente do filme no [TheTVDB](https://www.thetvdb.com/). Não é perfeito, mas funciona para a grande maioria dos títulos. Em um teste com uma biblioteca de 600 filmes, cerca de **5%** não pôde ser encontrado dessa forma. Os que não forem encontrados são incluidos em um log no fim da execução do script para serem adicionados manualmente caso necessário.
+> **Atenção:** O formato de importação do Trakt usado neste projeto exige um IMDb ID, mas a maioria das APIs gratuitas de IMDb estão desatualizadas, e as demais são pagas. O script procura os IMDb IDs através da página correspondente do filme no [TheTVDB](https://www.thetvdb.com/). Não é perfeito, mas funciona para a grande maioria dos títulos. Em um teste com uma biblioteca de 600 filmes, cerca de **5%** não pôde ser encontrado dessa forma. Os que não forem encontrados são incluidos em um log no fim da execução do script para serem adicionados manualmente caso necessário.
 
 ---
 
 ## Visão geral
+
+1. Acessa `https://filmow.com/usuario/<username>/filmes/ja-vi/` e percorre todas as suas páginas.
+2. Extrai os dados do filme e a sua avaliação em cada página.
+3. Converte a avaliação do Filmow da escala de 1 a 5 estrelas para a escala de 1 a 10 do Trakt (`estrelas × 2`).
+4. Busca cada filme no TheTVDB para encontrar o seu IMDb ID.
+5. Grava os arquivos JSON/CSV intermediários e o `trakt.csv` final.
+
+## Funcionamento
 
 - Percorre todas as páginas da sua lista de filmes **assistidos** no Filmow.
 - Visita cada página de filme e extrai os títulos em português e inglês, o ano de lançamento, os títulos alternativos, a URL do Filmow e a sua avaliação pessoal (quando disponível).
@@ -22,14 +30,6 @@ O Filmow não oferece uma API pública, então a raspagem das páginas de filmes
 - Gera arquivos JSON e CSV com os dados extraídos.
 - Gera um arquivo `trakt.csv` pronto para importação, contendo apenas os filmes cujo IMDb ID foi encontrado. Os valores de `watched_at` e `rated_at` são definidos com a data e a hora em que o script é executado.
 - Grava um log com os filmes que não puderam ser encontrados.
-
-## Funcionamento
-
-1. Acessa `https://filmow.com/usuario/<username>/filmes/ja-vi/` e percorre todas as suas páginas.
-2. Extrai os dados do filme e a sua avaliação em cada página.
-3. Converte a avaliação do Filmow da escala de 1 a 5 estrelas para a escala de 1 a 10 do Trakt (`estrelas × 2`).
-4. Busca cada filme no TheTVDB para encontrar o seu IMDb ID.
-5. Grava os arquivos JSON/CSV intermediários e o `trakt.csv` final.
 
 ## Requisitos
 

@@ -16,20 +16,20 @@ Filmow does not provide a public API, so scraping the watched pages is an altern
 
 ## What it does
 
+1. Opens `https://filmow.com/usuario/<username>/filmes/ja-vi/` and walks through its pages.
+2. Extracts the movie data and your rating from each movie page.
+3. Converts the Filmow rating from a 1–5 star scale into Trakt's 1–10 scale (`stars × 2`).
+4. Looks up each movie on TheTVDB to find its IMDb ID.
+5. Writes the intermediate JSON/CSV files and the final `trakt.csv`.
+
+## How it works
+
 - Iterates through every page of your Filmow **watched movies** list.
 - Visits each movie page and extracts its Portuguese and English titles, release year, alternative titles, Filmow URL and your personal rating (when available).
 - Searches for each movie's IMDb ID using TheTVDB, trying the English title first and then alternative titles and the Portuguese title.
 - Generates JSON and CSV files with the extracted data.
 - Generates a ready-to-import `trakt.csv` file containing only the movies for which an IMDb ID was found. The `watched_at` and `rated_at` values are set to the date and time the script runs.
 - Writes a log with the movies that could not be matched.
-
-## How it works
-
-1. Opens `https://filmow.com/usuario/<username>/filmes/ja-vi/` and walks through its pages.
-2. Extracts the movie data and your rating from each movie page.
-3. Converts the Filmow rating from a 1–5 star scale into Trakt's 1–10 scale (`stars × 2`).
-4. Looks up each movie on TheTVDB to find its IMDb ID.
-5. Writes the intermediate JSON/CSV files and the final `trakt.csv`.
 
 ## Requirements
 
